@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Document Object</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        input, button {
+            margin: 5px;
+            padding: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<h1>JavaScript Document Object</h1>
+<h2>Document background colors</h2>
+
+<label for="color">Define color:</label>
+<input type="text" id="color">
+<button onclick="setBackground()">background color1</button>
+<button onclick="cycleColors()">background color2</button>
+<button onclick="randomColor()">background color3</button>
+
+<p>| blue | green | cyan | orange | brown</p>
+
+<script>
+    let colors = ["blue", "green", "cyan", "orange", "brown"];
+    let index = 0;
+
+    function setBackground(color = null) {
+        const inputColor = document.getElementById("color").value;
+        document.body.style.backgroundColor = color ? color : inputColor;
+    }
+
+    function cycleColors() {
+        document.body.style.backgroundColor = colors[index];
+        index = (index + 1) % colors.length; 
+    }
+
+    function randomColor() {
+        let random = Math.floor(Math.random() * colors.length); 
+        document.body.style.backgroundColor = colors[random];
+    }
+</script>
+</body>
+</html>

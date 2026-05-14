@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple JavaScript</title>
+    <script type="text/javascript">
+        alert('First alert: I am writing in JavaScript!');
+    </script>
+</head>
+<body>
+    <h2>Simple JavaScript demonstrations</h2>
+    <p id="demo1">
+        JavaScript react to events, for instance to a click of a button.
+        JavaScript react to events, for instance to a click of a button.
+        JavaScript react to events, for instance to a click of a button.
+    </p>
+
+    <p id="demo2">
+        <b>We can apply JavaScript to change the style of HTML elements</b>
+    </p>
+
+    <p id="demo3">
+        <b>Changing text format: background color</b>
+    </p>
+    <script>
+        document.write("<br/>Introdução à linguagem JavaScript");
+        document.write("<p><b>This is a paragraph using HTML formatting text tags </b></p>");
+
+        function myFunction1()
+        {
+            document.getElementById("demo1").innerHTML = "<h2>I am progrmming in JavaScript!</h2>";
+        }
+
+        function myFunction2()
+        {
+            x = document.getElementById("demo2");
+            x.style.color = "blue";
+        }
+
+        function myFunction3()
+        {
+            y = document.getElementById("demo3");
+            y.style.backgroundColor = "orange";
+            document.getElementById("demo3").style.color = 'green';
+        }
+    </script>
+
+    <button type="button" onclick="myFunction1()"><b>Click Me 1 - update text </b></button>></button>
+    <br /><br />
+    <button type="button" onclick="myFunction2()"><b>Click Me 2 - change color </b></button>></button>
+    <br /><br />
+    <button type="button" onclick="myFunction3()"><b>Click Me 3 - change background </b></button>></button>
+    <br /><br />
+
+</body>
+</html>

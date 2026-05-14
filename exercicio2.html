@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raízes Quadradas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        input {
+            margin: 5px;
+            padding: 5px;
+        }
+        button {
+            margin: 5px;
+            padding: 5px;
+            cursor: pointer;
+        }
+        #output {
+            margin-top: 20px;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+<h2>Raízes Quadradas</h2>
+
+<label>Limite inferior:</label>
+<input type="number" id="limiteInferior" value="2">
+<label>Limite superior:</label>
+<input type="number" id="limiteSuperior" value="59">
+
+<br>
+<button onclick="printSQRT1()">Print SQRT values1</button>
+<button onclick="printSQRT2()">Print SQRT values2</button>
+
+<div id="output"></div>
+
+<script>
+    function printSQRT1() {
+        let limiteInferior = parseInt(document.getElementById("limiteInferior").value);
+        let limiteSuperior = parseInt(document.getElementById("limiteSuperior").value);
+        let output = document.getElementById("output");
+        output.innerHTML = "";
+
+        for (let i = limiteInferior; i <= limiteSuperior; i++) {
+            output.innerHTML += i + " | " + Math.sqrt(i) + "<br>";
+        }
+    }
+
+    function printSQRT2() {
+        let limiteInferior = parseInt(document.getElementById("limiteInferior").value);
+        let limiteSuperior = parseInt(document.getElementById("limiteSuperior").value);
+        let output = document.getElementById("output");
+        output.innerHTML = "";
+
+        for (let i = limiteInferior; i <= limiteSuperior; i++) {
+            let raiz = Math.sqrt(i).toFixed(3);
+            output.innerHTML += `${i} | ${raiz}<br>`;
+        }
+    }
+</script>
+</body>
+</html>

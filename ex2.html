@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ordenar Palavras</title>
+</head>
+<body>
+    <h2>Ordenação de Palavras (sem distinguir maiúsculas)</h2>
+
+    <textarea id="inputText" rows="10" cols="30" placeholder="Escreve o texto aqui..."></textarea>
+    <textarea id="outputText" rows="10" cols="30" readonly></textarea>
+    <br><br>
+
+    <button onclick="sortWordsAsc()">Sort words 1</button>
+    <button onclick="sortWordsDesc()">Sort words 2</button>
+
+    <script>
+        function sortWordsAsc() {
+            const input = document.getElementById('inputText').value;
+            const words = input.split(/\s+/).filter(w => w !== "");
+
+            words.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+
+            document.getElementById('outputText').value = words.join('\n');
+        }
+
+        function sortWordsDesc() {
+            const input = document.getElementById('inputText').value;
+            const words = input.split(/\s+/).filter(w => w !== "");
+
+            words.sort((a, b) => b.toLowerCase().localeCompare(a.toLowerCase()));
+
+            document.getElementById('outputText').value = words.join('\n');
+        }
+    </script>
+</body>
+</html>

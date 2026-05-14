@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popups com JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        .popup {
+            display: none;
+            width: 400px;
+            border: 2px solid black;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .close {
+            color: blue;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<h2>Programming with HTML, CSS and JavaScript, all together!</h2>
+
+<button onclick="openPopup('popup1')">Abrir Popup 1</button>
+<button onclick="openPopup('popup2')">Abrir Popup 2</button>
+<button onclick="openPopupWithTimer('popup3', 5)">Abrir Popup 3 (Fecha em 5s)</button>
+
+<div id="popup1" class="popup">
+    Exemplo de popup com o elemento <b>div</b>.<br>
+    Este pop-up não pode ser bloqueado. <span class="close" onclick="closePopup('popup1')">[X]</span>
+</div>
+
+<div id="popup2" class="popup">
+    Exemplo de popup com o elemento <b>div</b>.<br>
+    Este pop-up não pode ser bloqueado. <span class="close" onclick="closePopup('popup2')">[X]</span>
+</div>
+
+<div id="popup3" class="popup">
+    Exemplo de popup com o elemento <b>div</b>.<br>
+    Este pop-up não pode ser bloqueado. <span class="close" onclick="closePopup('popup3')">[X]</span>
+</div>
+
+<script>
+    function openPopup(id) {
+        document.getElementById(id).style.display = "block";
+    }
+    function closePopup(id) {
+        document.getElementById(id).style.display = "none";
+    }
+    function openPopupWithTimer(id, seconds) {
+        openPopup(id);
+        setTimeout(() => {
+            closePopup(id);
+        }, seconds * 1000);
+    }
+</script>
+
+</body>
+</html>
